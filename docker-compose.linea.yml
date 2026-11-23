@@ -1,0 +1,7 @@
+# Adds this repository's example modules to the registry of a LINEA started from linea/deploy:
+#   EXAMPLES_DIR=/path/to/linea-examples docker compose -f docker-compose.yml -f $EXAMPLES_DIR/docker-compose.linea.yml up -d
+# The server publishes the folders under /srv/registry/modules into its local git host at start (LINEA_REGISTRY=local:registry/index).
+services:
+  server:
+    volumes:
+      - ${EXAMPLES_DIR:?set EXAMPLES_DIR to the path of linea-examples}/calculator/modules:/srv/registry/modules:ro
