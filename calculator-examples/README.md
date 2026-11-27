@@ -10,7 +10,7 @@ Everything the calculator example of [LINEA](https://github.com/lbdudc/linea) is
 | [`basic`](metamodels/basic) | The product's name, version, SRID, languages, package, database and deployment settings; `basic-module` reads its name and version |
 | [`featuremodel`](metamodels/featuremodel) | Feature model of an SPL and the feature selection of its products: every line has it |
 
-They are the same as in [linea-metamodels](https://github.com/lbdudc/linea-metamodels), with the same versions: publishing this folder where those are already published leaves them alone.
+They have the same content as in [linea-metamodels](https://github.com/lbdudc/linea-metamodels), and, like the modules, start at version `0.1.0`, the one LINEA gives a package it creates. Publish them into a group or owner of their own: where the ones of linea-metamodels are already published, the repositories of the same name are already there.
 
 ## Modules
 

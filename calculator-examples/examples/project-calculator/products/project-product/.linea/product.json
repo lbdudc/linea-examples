@@ -2,8 +2,8 @@
   "version": "0.0.0",
   "modules": {},
   "models": {
-    "common": "1.1.0",
-    "basic": "3.0.0",
-    "featuremodel": "1.0.0"
+    "common": "0.1.0",
+    "basic": "0.1.0",
+    "featuremodel": "0.1.0"
   }
 }
