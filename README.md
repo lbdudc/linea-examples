@@ -1,10 +1,10 @@
 # LINEA examples
 
-Example product lines for [LINEA](https://github.com/lbdudc/linea): modules, metamodels and lines you can load into a running LINEA and generate products from.
+Example product lines for [LINEA](https://github.com/lbdudc/linea): metamodels, modules and lines you can load into a running LINEA and generate products from.
 
 | Example | What |
 |---|---|
-| [`calculator/`](calculator) | A calculator web app as a **modular** line: four modules (`basic-module`, `basic-operations-module`, `advanced-operations-module`, `capabilities-module`), each product picking the operations it needs |
+| [`calculator-examples/`](calculator-examples) | A calculator web app: the metamodels `common`, `basic` and `featuremodel`, four modules (`basic-module`, `basic-operations-module`, `capabilities-module`, `advanced-operations-module`), and a line of each kind (plain, project and modular), each with a product |
 
 ## Run LINEA with the calculator
 
@@ -15,7 +15,7 @@ git clone https://github.com/lbdudc/linea
 git clone https://github.com/lbdudc/linea-examples
 ```
 
-Start LINEA with the calculator's modules in its registry (`docker-compose.linea.yml` mounts them into the server):
+Start LINEA with the calculator in its registry (`docker-compose.linea.yml` mounts its modules and its example lines into the server):
 
 ```bash
 cd linea/deploy
@@ -24,25 +24,20 @@ EXAMPLES_DIR=$(cd ../../linea-examples && pwd) \
   docker compose -f docker-compose.yml -f ../../linea-examples/docker-compose.linea.yml up -d
 ```
 
-Open http://localhost:9000, sign in as `admin`, and:
+Open http://localhost:9000 and sign in as `admin`: **Modules** lists the four calculator modules, and **Lines** the three example lines (`spl-calculator`, `project-calculator` and `modular-calculator`) with their products, ready to generate.
 
-1. **Modules** lists the four calculator modules.
-2. **Lines → Create SPL**, kind **Modular**, and add the modules.
-3. Create a product, tick the operations (`divide` and `square_root` need `decimal`) and **Generate product**.
+On GitHub or GitLab, publish everything once with `scripts/publish-registry.mjs` of the LINEA server (see [`calculator-examples/README.md`](calculator-examples/README.md#publishing)).
 
 The full walkthrough is in the documentation: https://lbdudc.github.io/linea-web/get-started/examples/
 
 ## Layout
 
 ```
-calculator/
-  metamodels/   featuremodel and common (the ones LINEA ships, for reference)
+calculator-examples/
+  metamodels/   common, basic and featuremodel
   modules/      the four modules
-  spls/         spl-calculator (simple) and project-calculator (project): reference lines
+  examples/     spl-calculator (plain), project-calculator (project) and modular-calculator (modular), each with products/<name>/
 ```
-
-`spls/` are exports of lines made on a GitLab; their `spl.json` points at `gitlab:linea/metamodels/featuremodel`, so on another host create the
-line from the modules instead.
 
 ## License
 
