@@ -5,7 +5,7 @@
   "requires": {
     "modules": {},
     "metamodels": {
-      "../../metamodels/basic": "^0.1.0"
+      "../../metamodels/basic": "^3.0.0"
     }
   },
   "offers": {}
